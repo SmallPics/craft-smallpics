@@ -423,7 +423,7 @@ Use an array for options that accept multiple arguments:
 | `zoompad`       | `zoomPadding`         | Pixels or relative x/y                                                              | `'zoompad' => '10:20'`                |
 | `face`          | `face`                | One-based face index                                                                | `'face' => 1`                         |
 | `debug`         | `debug`               | Boolean                                                                             | `'debug' => true`                     |
-| `passthrough`   | `passthrough`         | Boolean; false removes the flag unless `transformSvgs` is false                     | `'passthrough' => true`               |
+| `passthrough`   | `passthrough`         | Boolean; false removes the flag unless the asset is an SVG and `transformSvgs` is false | `'passthrough' => true`               |
 
 Dimensions accept decimal pixels and `p`, `w`, or `h` units.[^relative-values] Paired values accept serialized `x:y` strings.
 
@@ -540,7 +540,7 @@ foreach ($srcset as $descriptor => $image) {
 
 ### SVG passthrough
 
-`transformSvgs` defaults to `false`. With it off, Small Pics returns SVGs without transforms. The response is cacheable like other transformed images.
+`transformSvgs` defaults to `false`. With it off, the plugin adds `passthrough=1` to SVG URLs, and Small Pics returns those SVGs without transforms. Other image URLs don't get the flag. The response is cacheable like other transformed images.
 
 This setting takes precedence over `passthrough: false` in transform parameters.
 
@@ -549,7 +549,7 @@ This setting takes precedence over `passthrough: false` in transform parameters.
 'sources' => [
     'default' => [
         'baseUrl' => 'https://images.example.com',
-        'transformSvgs' => false, // Default: adds passthrough=1.
+        'transformSvgs' => false, // Default: adds passthrough=1 to SVG URLs.
     ],
 ],
 ```

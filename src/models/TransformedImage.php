@@ -6,6 +6,7 @@ namespace smallpics\craft\models;
 
 use craft\elements\Asset;
 use craft\models\ImageTransform;
+use smallpics\craft\helpers\FileHelper;
 use smallpics\smallpics\Options;
 use Stringable;
 
@@ -47,10 +48,7 @@ class TransformedImage implements Stringable
 
 	public function getMimeType(): string
 	{
-		if (
-			$this->options->getPassthrough()
-			&& strtolower($this->asset->getExtension()) === 'svg'
-		) {
+		if ($this->options->getPassthrough() && FileHelper::isSvg($this->asset)) {
 			return 'image/svg+xml';
 		}
 

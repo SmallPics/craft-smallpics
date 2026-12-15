@@ -43,7 +43,7 @@ class Transformer extends Component
 		$config = $this->normalizeTransformConfig($config);
 		[$source, $config] = $this->resolveSource($image, $config);
 		$options = $this->createOptions($image, $source, $config);
-		if (! $source->transformSvgs) {
+		if (! $source->transformSvgs && FileHelper::isSvg($image)) {
 			$options->setPassthrough(true);
 		}
 
