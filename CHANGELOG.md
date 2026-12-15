@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.2.2 - 2026-12-14
+
+- Add `passthrough=1` only to SVG URLs when `transformSvgs` is false; other image URLs no longer carry the flag
+
 ## 2.2.1 - 2026-11-11
 
 - Add an `excludedVolumes` setting to skip native transforms, thumbnails and asset previews for the listed volumes
