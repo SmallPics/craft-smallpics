@@ -41,7 +41,8 @@
 	"require-dev": {
 		"fostercommerce/ecs": "dev-main",
 		"fostercommerce/rector": "v2.x-dev",
-		"phpstan/phpstan": "^2.0"
+		"phpstan/phpstan": "^2.0",
+		"rector/rector": "<2.9"
 	},
 	"minimum-stability": "dev",
 	"prefer-stable": true,
